@@ -12,7 +12,7 @@ from html import escape
 from typing import Literal, Annotated, Sequence, Optional
 
 # 导入LangChain的消息基类
-from langchain_core.messages import BaseMessage, ToolCall, HumanMessage, SystemMessage
+from langchain_core.messages import BaseMessage, ToolCall, HumanMessage, SystemMessage, AIMessage
 from langchain_core.messages import ToolMessage
 # 导入LangChain的提示模板类
 from langchain_core.prompts import PromptTemplate, ChatPromptTemplate
@@ -433,7 +433,7 @@ def bert(state: MessagesState) -> dict:
         if question in "哈哈":
             new_messages = state["messages"].copy()
             # 追加一条消息到消息列表末尾
-            new_messages.append(SystemMessage(content="小PAi正在成长过程中，这个问题超出了小PAi目前的知识范围。"
+            new_messages.append(AIMessage(content="小PAi正在成长过程中，这个问题超出了小PAi目前的知识范围。"
                                                       "或者您可以拨打平安银行客服电话95511咨询。", end_state=True))
             return {"messages": new_messages}
         else:
@@ -979,7 +979,9 @@ def graph_response(graph: CompiledStateGraph, user_input: str, config: dict, too
                         log_tool_output(tool_name, content)
                     # 情况2：大模型输出（非工具消息）
                     else:
-                        print(f"Assistant: {content}")
+                        if isinstance(last_message, AIMessage):
+                            print(f"Assistant: {content}")
+
                 else:
                     # 如果消息没有内容，可能是中间状态
                     logger.info("Message has no content, skipping")
