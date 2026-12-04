@@ -3,6 +3,8 @@ github地址：https://github.com/agno-agi/agno
 
 conda环境：agno
 
+agentOS UI访问地址：https://os.agno.com/
+选择chat
 
 (RAG_scenes) C:\Users\Administrator>conda create -n agno python=3.12 -y
 (RAG_scenes) C:\Users\Administrator>conda activate agno
